@@ -1,0 +1,45 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Configurer le Vogel's MotionMount trouvé en Bluetooth ?"
+      },
+      "user": {
+        "title": "Choisissez votre MotionMount",
+        "data": {
+          "address": "Appareil"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ce support est déjà configuré.",
+      "no_devices_found": "Aucun MotionMount trouvé en Bluetooth. Vérifiez qu'un adaptateur ou un proxy Bluetooth est à portée."
+    }
+  },
+  "entity": {
+    "button": {
+      "wall": {
+        "name": "Retour au mur"
+      }
+    },
+    "number": {
+      "extension": {
+        "name": "Extension"
+      },
+      "rotation": {
+        "name": "Rotation"
+      }
+    },
+    "select": {
+      "position": {
+        "name": "Position",
+        "state_attributes": {
+          "status": {
+            "name": "État"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "vogels_motionmount_ble",
+  "name": "Vogel's MotionMount (Bluetooth)",
+  "bluetooth": [{ "service_uuid": "3e6fe65d-ed78-11e4-895e-00026fd5c52c", "connectable": true }],
+  "codeowners": ["@JustAnotherPU"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/JustAnotherPU/ha-vogels-motionmount-ble",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/JustAnotherPU/ha-vogels-motionmount-ble/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

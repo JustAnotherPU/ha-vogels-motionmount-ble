@@ -1,0 +1,45 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Set up the Vogel's MotionMount found over Bluetooth?"
+      },
+      "user": {
+        "title": "Pick your MotionMount",
+        "data": {
+          "address": "Device"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This mount is already configured.",
+      "no_devices_found": "No MotionMount found over Bluetooth. Check that a Bluetooth adapter or proxy is in range."
+    }
+  },
+  "entity": {
+    "button": {
+      "wall": {
+        "name": "Back to wall"
+      }
+    },
+    "number": {
+      "extension": {
+        "name": "Extension"
+      },
+      "rotation": {
+        "name": "Rotation"
+      }
+    },
+    "select": {
+      "position": {
+        "name": "Position",
+        "state_attributes": {
+          "status": {
+            "name": "Status"
+          }
+        }
+      }
+    }
+  }
+}
