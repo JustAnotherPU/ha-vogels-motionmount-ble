@@ -20,7 +20,8 @@ from .protocol import POS_EXT, POS_ROT, SET_POSITION, clamp, decode_int16, encod
 
 _LOGGER = logging.getLogger(__name__)
 DOMAIN = "vogels_motionmount_ble"
-TOL = 3  # read-back vs preset: a preset stored at (100, 99) settles at (100, 98)
+TOL_EXT = 3  # read-back vs preset: a preset stored at (100, 99) settles at (100, 98)
+TOL_ROT = 8  # the swivel stops up to 6 short: preset (72, -64) settled at -61 (20/11) and -58 (02/12)
 REFRESH = timedelta(minutes=10)  # catches moves made outside HA (Vogel's app, remote)
 PLATFORMS = [Platform.BUTTON, Platform.NUMBER, Platform.SELECT]
 
@@ -77,7 +78,7 @@ class MotionMount:
 
     @staticmethod
     def near(a: tuple[int, int], b: tuple[int, int]) -> bool:
-        return abs(a[0] - b[0]) <= TOL and abs(a[1] - b[1]) <= TOL
+        return abs(a[0] - b[0]) <= TOL_EXT and abs(a[1] - b[1]) <= TOL_ROT
 
     async def move(self, extension: float, rotation: float) -> None:
         extension, rotation = clamp(extension, rotation)
