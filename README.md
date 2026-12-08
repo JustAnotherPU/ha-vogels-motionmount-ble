@@ -1,41 +1,60 @@
-# Vogel's MotionMount (Bluetooth) for Home Assistant
+<div align="center">
 
-Control the Bluetooth version of the Vogel's MotionMount motorised TV arm from Home Assistant. The official MotionMount integration only supports the Ethernet Pro model. This one talks to the Bluetooth model directly, through your Home Assistant Bluetooth adapter or an ESPHome Bluetooth proxy.
+<img src="docs/media/motionmount-voice-panel.gif" alt="Asking the wall panel to move the TV to the dining table: Home Assistant moves the Vogel's MotionMount; the room on the left is a 3D model" width="720">
 
-## What you get
+# Vogel's MotionMount (Bluetooth)
 
-- A button for each preset saved on the mount, plus Back to wall
-- A Position select showing which preset the TV is at, with a `status` attribute: `moving`, `confirmed`, `mismatch` (it stopped short of the target) or `unconfirmed` (the mount could not be read)
-- Extension (0 to 100 %) and Rotation (-100 to 100) sliders
+**Control the Bluetooth MotionMount TV arm from Home Assistant.**<br>Through your Bluetooth adapter or an ESPHome Bluetooth proxy.
 
-After each move the integration keeps reading the position from the mount until the arm stops, then reports where the TV really ended up. It also checks every 10 minutes, so moves made with the Vogel's app or the remote show up too.
+[![Latest release](https://img.shields.io/github/v/release/JustAnotherPU/ha-vogels-motionmount-ble?label=release)](https://github.com/JustAnotherPU/ha-vogels-motionmount-ble/releases/latest) [![Home Assistant 2024.8+](https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41BDF5)](#requirements) [![HACS custom](https://img.shields.io/badge/HACS-custom-41BDF5)](#install) [![MIT licence](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[Install](#install) · [Configuration](#configuration) · [Known limits](#known-limits) · [Guide](docs/GUIDE.md) · [Demo](https://www.reddit.com/r/VogelsOfficial/comments/1yb9g9b/)
+
+</div>
+
+> [!IMPORTANT]
+> Vogel's MotionMount (Bluetooth) is free and not for commercial use. Please don't sell it, charge for installing it, or bundle it in a paid product.
+
+The official MotionMount integration only supports the Ethernet Pro model. This one talks to the Bluetooth model directly.
+
+## Features
+
+| Entity | What it does |
+| --- | --- |
+| Preset buttons | One per preset saved on the mount, plus Back to wall |
+| Position | Which preset the TV is at, with a `status` attribute |
+| Extension, Rotation | Sliders |
+
+[Entity details](docs/GUIDE.md#what-you-get).
+
+## Requirements
+
+- Home Assistant 2024.8 or later
+- A connectable Bluetooth adapter, or an ESPHome Bluetooth proxy with active connections enabled, within range of the mount
 
 ## Install
-
-With HACS:
 
 1. HACS → three-dot menu → **Custom repositories**
 2. Add `https://github.com/JustAnotherPU/ha-vogels-motionmount-ble`, category **Integration**
 3. Install **Vogel's MotionMount (Bluetooth)** and restart Home Assistant
-4. The mount is discovered over Bluetooth. Confirm it in **Settings → Devices & services**. If you dismissed that card, use **Add integration → Vogel's MotionMount (Bluetooth)** and pick it from the list.
+4. The mount is discovered over Bluetooth. Confirm it in **Settings → Devices & services**.
 
-Manual install: copy `custom_components/vogels_motionmount_ble` into your `config/custom_components` folder and restart.
+[Install notes](docs/GUIDE.md#install-notes).
 
-## Requirements
+## Configuration
 
-- Home Assistant 2024.8 or later (only tested on 2026.12)
-- A connectable Bluetooth adapter, or an ESPHome Bluetooth proxy with active connections enabled, within range of the mount
-- Presets are created in the Vogel's MotionMount app. The integration reads them when it starts, so reload it after you change them.
+| Item | Where |
+| --- | --- |
+| Presets | Made in the Vogel's MotionMount app; reload after changes ([details](docs/GUIDE.md#presets)) |
+| Debug logs | [docs/GUIDE.md](docs/GUIDE.md#debug-logs) |
 
-## Limitations
+## Tested on
 
-Tested on one mount with Home Assistant 2026.12, through a Bluetooth proxy. Other firmware versions may behave differently. If something fails, open an issue with debug logs:
+One mount, Home Assistant 2026.12, through a Bluetooth proxy.
 
-```yaml
-logger:
-  logs:
-    custom_components.vogels_motionmount_ble: debug
-```
+## Known limits
+
+- Other firmware versions may behave differently.
 
 ## Credits
 
@@ -45,4 +64,4 @@ Not affiliated with or endorsed by Vogel's.
 
 ## License
 
-MIT
+MIT ([LICENSE](LICENSE)). The code stays under MIT; keeping it free and non-commercial is the author's wish, separate from the licence.
